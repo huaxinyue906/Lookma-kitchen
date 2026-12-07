@@ -1,0 +1,37 @@
+name: Capture README screenshots
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/capture-screenshots.mjs
+      - .github/workflows/screenshots.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/capture-screenshots.mjs
+      - name: Save screenshots to repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Add real screenshots for the README'
+          git pull --rebase origin main
+          git push origin main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readme-screenshots
+          path: docs/screenshots
+
