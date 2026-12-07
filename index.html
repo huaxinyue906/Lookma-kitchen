@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>菜园伙伴 · Lookama</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#f4f1e7;color:#354631;font:14px/1.5 'Segoe UI','Microsoft YaHei',sans-serif}#stage{display:block;width:100vw;height:100vh;touch-action:none}header{position:fixed;top:30px;left:36px;pointer-events:none}.eyebrow{font-size:11px;letter-spacing:3px;color:#7b876b}header h1{margin:6px 0 0;font-size:23px;font-weight:600;letter-spacing:2px}.live{position:fixed;top:40px;right:36px;color:#7d886e;font-size:12px}.live:before{content:'';display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#769161}.caption{position:fixed;top:72%;width:100%;text-align:center;pointer-events:none}#name{margin:0;font-size:24px;font-weight:600;letter-spacing:4px}#subtitle{margin:8px 0;color:#7d876e;font-size:13px}footer{position:fixed;bottom:24px;width:100%;display:flex;align-items:center;flex-direction:column;gap:16px;padding:0 16px}#characters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}button{font:inherit;cursor:pointer;border:1px solid #dbe0cf;color:#66715a;background:#faf8f1;border-radius:30px;padding:9px 19px;transition:background .2s,transform .2s}button:hover{transform:translateY(-2px);background:#fff}#characters button:before{content:'';display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent)}#characters button[aria-pressed=true]{background:#364b34;color:#fff;border-color:#364b34}#controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}#controls button{font-size:12px;padding:5px 12px;background:transparent}#status{max-width:80vw;font-size:12px;color:#98644e}.hint{font-size:11px;color:#89917c}[hidden]{display:none!important}@media(max-width:560px){header{top:20px;left:20px}.live{right:20px;top:29px}header h1{font-size:19px}button{padding:8px 11px;font-size:12px}footer{bottom:16px;gap:10px}.caption{top:66%}}
+</style>
+<style>
+#scenes{position:fixed;top:99px;left:50%;transform:translateX(-50%);display:flex;gap:7px;white-space:nowrap;padding:5px;border-radius:30px;background:#e9e8da}
+#scenes button{font-size:12px;padding:6px 17px;background:transparent;border-color:transparent}
+#scenes button[aria-pressed=true]{background:#faf8f1;color:#354631;box-shadow:0 2px 7px #35463112}
+#characters{gap:6px}#characters button{padding:8px 14px}
+@media(max-width:560px){#scenes{top:87px}#characters button{padding:7px 10px}#characters{gap:5px;max-width:440px}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="跟随鼠标和人脸的蔬菜伙伴"></canvas>
+<header><div class="eyebrow">LOOKAMA / GARDEN FRIENDS</div><h1>菜园伙伴</h1></header>
+<div class="live" id="scene-description">菜园里，陪你待一会儿</div>
+<nav id="scenes" aria-label="选择场景"></nav>
+<section class="caption"><h2 id="name">胡萝卜</h2><p id="subtitle">把今天过得有滋有味。</p></section>
+<footer><nav id="characters" aria-label="选择蔬菜伙伴"></nav><div id="controls"><button id="camera">开启摄像头</button><button id="preview" hidden>显示画面</button><span class="hint">移动鼠标看看 · 按住拖动切开蔬菜</span><span id="status" role="status"></span></div></footer>
+<script type="module" src="src/main.js"></script>
+</body></html>
